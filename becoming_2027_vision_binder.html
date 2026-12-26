@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eee4d5">
+<title>Becoming 2027 — Vision Binder</title>
+<style>
+:root{--bg:#f3ecdf;--paper:#fffaf2;--ink:#40372e;--muted:#8b7a67;--line:#e7dac8;--accent:#987c5c;--accent2:#d8c4a7;--green:#71836b;--shadow:0 12px 34px rgba(80,60,38,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:780px;margin:auto;padding:18px 15px 100px}
+.hero{background:linear-gradient(135deg,#e6d7c2,#f7efe3 58%,#dfd0bb);border:1px solid #e0d0ba;border-radius:26px;padding:24px 21px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#806c55;text-transform:uppercase}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.02;font-weight:400;margin:17px 0 8px;max-width:450px}
+.sub{color:#7f6d58;font-size:16px;font-style:italic}.hero-note{margin-top:25px;font:10px Arial,sans-serif;letter-spacing:1.7px;color:#806c55}
+.sun{position:absolute;right:-22px;top:42px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff9e9 0 34%,#e7d5b9 35% 36%,transparent 37%);opacity:.8}
+.nav{display:flex;gap:7px;overflow:auto;padding:15px 0 12px;position:sticky;top:0;background:var(--bg);z-index:4}
+.nav button{border:1px solid var(--line);background:#f8f1e7;color:var(--muted);padding:10px 14px;border-radius:999px;white-space:nowrap;font:600 12px Arial}
+.nav button.active{background:#6f5c47;color:#fffaf2;border-color:#6f5c47}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin:10px 0;box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.kicker{font:700 10px Arial,sans-serif;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+h2{font-size:24px;font-weight:400;margin:5px 0 13px}h3{font-size:18px;font-weight:400;margin:0 0 10px}
+.small{font:12px/1.5 Arial,sans-serif;color:var(--muted)}.pill{border-radius:99px;background:#eee4d5;padding:6px 10px;font:700 10px Arial;color:#765f45}
+.progress{height:8px;background:#eee4d5;border-radius:99px;overflow:hidden;margin:10px 0}.bar{height:100%;background:#947a5a;border-radius:99px;transition:width .2s}
+.task{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font:14px/1.45 Arial,sans-serif}.task:last-child{border:0}.task input{accent-color:#806b51;width:19px;height:19px;margin:0;flex:none}.task.done span{text-decoration:line-through;color:#9a8d7c}
+.goalgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.goal{background:#f1e8dc;border:1px solid #e8dccb;border-radius:16px;padding:15px;min-height:115px}.goal .num{font:10px Arial;color:#9a8062;letter-spacing:1px}.goal strong{display:block;font-size:18px;font-weight:400;margin:10px 0 5px}.goal p{font:11px/1.4 Arial;color:#8b7a67;margin:0}
+input[type=number],input[type=text],textarea{width:100%;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:12px;color:var(--ink);outline:none;font:14px Arial}
+textarea{min-height:100px;resize:vertical;line-height:1.5}label{display:block;font:11px Arial;color:var(--muted);margin:13px 0 6px}
+.btn{border:0;border-radius:12px;background:#78634b;color:white;padding:12px 15px;font:700 12px Arial}.btn.secondary{background:#eee4d5;color:#66533f}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat{font-size:30px;margin:7px 0}.tracker{padding:13px 0;border-bottom:1px solid var(--line)}.tracker:last-child{border:0}.tracker input[type=range]{width:100%;accent-color:#8b7456}
+.quote{background:#e8ddcd;border-radius:18px;padding:20px;text-align:center;color:#6f5d49;font-size:21px;font-style:italic;margin:12px 0}
+footer{text-align:center;color:#98856d;font:10px Arial;letter-spacing:1.5px;padding:25px 0}
+@media(min-width:650px){.goalgrid{grid-template-columns:repeat(3,1fr)}.app{padding-top:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero"><div class="sun"></div><div class="eyebrow">Your personal life planner · 2027</div><h1>A year of<br>becoming.</h1><div class="sub">Dream it. Plan it. Become it.</div><div class="hero-note">FIVE GOALS · ONE YEAR · A BETTER YOU</div></header>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-tab="home">Home</button><button data-tab="trackers">Trackers</button><button data-tab="savings">Savings</button><button data-tab="journal">Journal</button><button data-tab="routine">Routine</button>
+</nav>
+<main>
+<section class="panel active" id="home">
+<div class="card"><div class="row"><div><div class="kicker" id="todayLabel">TODAY'S FOCUS</div><h2>Three little promises.</h2></div><span class="pill" id="taskCount">0 / 3 done</span></div><div class="progress"><div class="bar" id="taskBar" style="width:0%"></div></div><p class="small" id="phaseNote">A realistic plan for your current phase.</p><div id="taskList"></div><div class="btnrow"><button class="btn secondary" id="refreshTasks">Refresh today's plan</button></div></div>
+<div class="card"><div class="kicker">THE BIG FIVE</div><h2>Your 2027 vision</h2><div class="goalgrid">
+<div class="goal"><span class="num">01 · BODY</span><strong>Aesthetic physique</strong><p>Strength, consistency and healthy habits.</p></div>
+<div class="goal"><span class="num">02 · STUDY</span><strong>JEE Main 2028</strong><p>Build strong concepts and solve questions.</p></div>
+<div class="goal"><span class="num">03 · MONEY</span><strong>Stock market</strong><p>Learn patiently; practise without risking cash.</p></div>
+<div class="goal"><span class="num">04 · SKILL</span><strong>Video editing</strong><p>Practise, create and build a portfolio.</p></div>
+<div class="goal"><span class="num">05 · FREEDOM</span><strong>Start earning</strong><p>Turn useful skills into honest income.</p></div>
+</div></div><div class="quote">“Small progress is still progress.”</div>
+</section>
+<section class="panel" id="trackers"><div class="card"><div class="kicker">WEEKLY CHECK-IN</div><h2>Progress, not perfection.</h2><p class="small">Move each slider to reflect your real progress. Your changes are saved on this device.</p><div id="trackerList"></div></div></section>
+<section class="panel" id="savings"><div class="card"><div class="kicker">MONEY DIARY</div><h2>Save for your future self.</h2><p class="small">Keep this as a savings goal, not trading capital. Never risk money you need.</p><label for="saved">Amount saved (₹)</label><input id="saved" type="number" min="0" value="0"><label for="target">Savings target (₹)</label><input id="target" type="number" min="1" value="5000"><div class="progress"><div class="bar" id="savingBar"></div></div><div class="row"><strong class="stat" id="savingText">₹0</strong><span class="pill" id="savingPct">0%</span></div><div class="small" id="remaining">₹5,000 left to reach your target.</div><button class="btn secondary" id="saveMoney" style="margin-top:14px">Save changes</button></div></section>
+<section class="panel" id="journal"><div class="card"><div class="kicker">PRIVATE DAILY REFLECTION</div><h2>Dear 2027 diary...</h2><label for="journalDate">Entry date</label><input id="journalDate" type="text" readonly><label for="journalText">What did I accomplish today?</label><textarea id="journalText" placeholder="Write your wins, challenges and lessons..."></textarea><label for="gratitude">Three things I'm grateful for</label><textarea id="gratitude" placeholder="Today I am grateful for..."></textarea><div class="btnrow"><button class="btn" id="saveJournal">Save journal entry</button><button class="btn secondary" id="exportJournal">Export journal</button></div><p class="small" id="journalStatus">Entries are stored locally in this browser on this device.</p></div></section>
+<section class="panel" id="routine"><div class="card"><div class="kicker">YOUR DAILY FRAMEWORK</div><h2>Protect your energy.</h2><div class="tracker"><div class="row"><strong>Tuition</strong><span class="pill">7:00 AM – 6:00 PM</span></div><p class="small">Your main fixed commitment.</p></div><div class="tracker"><div class="row"><strong>Until February</strong><span class="pill">No gym</span></div><p class="small">Light home movement and recovery. Prioritise sleep.</p></div><div class="tracker"><div class="row"><strong>From February</strong><span class="pill">4:30–6:30 AM gym</span></div><p class="small">Morning gym session, then tuition at 7 AM. Keep travel and getting-ready time realistic.</p></div><div class="tracker"><div class="row"><strong>JEE target</strong><span class="pill">2028</span></div><p class="small">JEE preparation is the priority. Skill learning stays short and consistent.</p></div><div class="tracker"><div class="row"><strong>Monthly budget</strong><span class="pill">₹0–₹500</span></div><p class="small">Use free learning resources first. No paid courses or trading deposits required.</p></div></div></section>
+</main><footer>MADE FOR THE PERSON YOU'RE BECOMING · 2027</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='becoming2027_v1';
+const defaults={trackers:{physique:0,jee:0,market:0,editing:0,earning:0},saved:0,target:5000,journals:{},tasks:{}};
+let data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+data.trackers={...defaults.trackers,...(data.trackers||{})};data.journals=data.journals||{};data.tasks=data.tasks||{};
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function dateKey(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dateLabel(){return new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function gymPhase(){let d=new Date();return d.getFullYear()>2027||d.getFullYear()===2027&&d.getMonth()>=1}
+function taskSet(){let key=dateKey();if(!data.tasks[key]){let alt=(new Date().getDate()%2===0);data.tasks[key]=[
+{title:'JEE first',desc:'Complete one focused revision block and practise 10 questions.'},
+{title:'Build one skill',desc:alt?'Spend 20 minutes learning stock-market basics. Use paper trading only.':'Spend 20 minutes practising video editing.'},
+{title:gymPhase()?'Train and recover':'Move your body',desc:gymPhase()?'Attend your planned morning gym session, then recover well.':'Do 15 minutes of gentle home movement and stretch.'}
+].map(x=>({...x,done:false}));persist()}return data.tasks[key]}
+function renderTasks(){let tasks=taskSet();$('todayLabel').textContent=dateLabel().toUpperCase();$('phaseNote').textContent=gymPhase()?'Gym phase: morning session 4:30–6:30 AM. Keep sleep and commute in mind.':'Pre-gym phase: gentle home movement, recovery and JEE focus.';$('taskList').innerHTML='';tasks.forEach((t,i)=>{let row=document.createElement('label');row.className='task'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.addEventListener('change',()=>{t.done=cb.checked;persist();renderTasks()});let span=document.createElement('span');span.innerHTML='<b>'+t.title+'</b><br><small style="color:#8b7a67">'+t.desc+'</small>';row.append(cb,span);$('taskList').append(row)});let n=tasks.filter(t=>t.done).length;$('taskCount').textContent=n+' / 3 done';$('taskBar').style.width=(n/3*100)+'%'}
+$('refreshTasks').addEventListener('click',()=>{if(confirm("Replace today's three tasks with a fresh set? Your current checkmarks will reset.")){delete data.tasks[dateKey()];persist();renderTasks()}});
+const names=[['physique','Aesthetic physique'],['jee','JEE Main 2028'],['market','Stock-market learning'],['editing','Video editing'],['earning','Earning money']];
+function renderTrackers(){$('trackerList').innerHTML='';names.forEach(([key,name])=>{let wrap=document.createElement('div');wrap.className='tracker';let top=document.createElement('div');top.className='row';let title=document.createElement('strong');title.textContent=name;let val=document.createElement('span');val.className='pill';val.textContent=(data.trackers[key]||0)+'%';top.append(title,val);let range=document.createElement('input');range.type='range';range.min=0;range.max=100;range.step=5;range.value=data.trackers[key]||0;range.addEventListener('input',()=>{data.trackers[key]=Number(range.value);val.textContent=range.value+'%';persist()});wrap.append(top,range);$('trackerList').append(wrap)})}
+function renderSavings(){ $('saved').value=data.saved??0;$('target').value=data.target??5000;updateSavings()}
+function updateSavings(){let s=Math.max(0,Number($('saved').value)||0),t=Math.max(1,Number($('target').value)||1),p=Math.min(100,s/t*100);$('savingBar').style.width=p+'%';$('savingText').textContent='₹'+s.toLocaleString('en-IN');$('savingPct').textContent=Math.round(p)+'%';$('remaining').textContent=s>=t?'Target reached — well done!':'₹'+Math.max(0,t-s).toLocaleString('en-IN')+' left to reach your target.'}
+$('saved').addEventListener('input',updateSavings);$('target').addEventListener('input',updateSavings);$('saveMoney').addEventListener('click',()=>{data.saved=Math.max(0,Number($('saved').value)||0);data.target=Math.max(1,Number($('target').value)||1);persist();renderSavings()});
+let activeDate=dateKey();function loadJournal(){activeDate=dateKey();$('journalDate').value=dateLabel();let j=data.journals[activeDate]||{};$('journalText').value=j.text||'';$('gratitude').value=j.gratitude||''}
+$('saveJournal').addEventListener('click',()=>{data.journals[activeDate]={text:$('journalText').value,gratitude:$('gratitude').value};persist();$('journalStatus').textContent='Saved on this device for '+dateLabel()+'.'});
+$('exportJournal').addEventListener('click',()=>{let txt=Object.entries(data.journals).sort().map(([d,j])=>d+'\nAccomplishments: '+(j.text||'')+'\nGratitude: '+(j.gratitude||'')).join('\n\n---\n\n');let blob=new Blob([txt||'No journal entries yet.'],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-2027-journal.txt';a.click();URL.revokeObjectURL(url)});
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='journal')loadJournal()}));
+renderTasks();renderTrackers();renderSavings();loadJournal();
+</script>
+</body></html>
